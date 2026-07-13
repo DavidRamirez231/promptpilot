@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Theme tokens shared with the portfolio site — one product family */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-dark: #030308;
+  --color-dark-card: rgba(12, 12, 29, 0.62);
+  --color-dark-border: #1a1a3e;
+  --color-accent: #a78bfa;
+  --color-accent-pink: #f472b6;
+  --color-accent-blue: #60a5fa;
+  --color-accent-green: #34d399;
+  --color-accent-orange: #fb923c;
+  --color-muted: #8b8fa3;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-dark);
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #050510;
+}
+
+/* Subtle CSS starfield so the page shares the portfolio's night sky */
+.starfield {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 12%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 38%, rgba(167, 139, 250, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 68%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 55%, rgba(96, 165, 250, 0.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 88%, rgba(255, 255, 255, 0.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 45% 92%, rgba(244, 114, 182, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 65% 75%, rgba(255, 255, 255, 0.45) 50%, transparent 51%);
+}
+
+.fade-in {
+  animation: fade-in 0.3s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}
